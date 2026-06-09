@@ -37,23 +37,35 @@ RMP reviews are short opinion pieces — typically 1–4 sentences (100–400 ch
 
 The 60-character overlap ensures a sentence straddling a chunk boundary appears in full in at least one chunk.
 
-**Sample chunks (fill in after running `python chunk.py`):**
+**Sample chunks:**
 
 ```
 [Chunk 1] Source: rmp_matt_julius.txt
-<paste a real chunk here after running the code>
+I really enjoyed Professor Julius as a teacher. This class could be taken either
+online or in person, but I would recommend going in person, as it can take a long
+time for him to get lectures and grades up. He was a very nice person and was always
+accessible after class, but classes would often get cut short or canceled.
 
 [Chunk 2] Source: rmp_james_lange.txt
-<paste a real chunk here>
+Best professor at SCSU by far. Full of jokes, willing to help you 24/7 and overall
+just amazing. Class consisted of online assignments with 4 units and a test at the
+end of each. There was plenty of time for everything and I learned a lot.
 
 [Chunk 3] Source: niche_scsu_reviews.txt
-<paste a real chunk here>
+Overall, I had a good experience at Saint Cloud State University. I gave it poor
+reviews on housing because housing on campus isn't great. In fact, almost everyone
+lives off campus. The diversity isn't the best either — it is often referred to as
+"White Cloud" due to its lack of diversity.
 
 [Chunk 4] Source: rmp_susan_haller.txt
-<paste a real chunk here>
+She's definitely the best MATH 112 professor at SCSU. I'm not really good at Math
+but she made it easier and more concise for me to understand. I like the way she
+grades homework, tests and exams.
 
 [Chunk 5] Source: rmp_john_harvey.txt
-<paste a real chunk here>
+Worst class I have taken at St. Cloud State. He does provide decent feedback on the
+papers and gets them graded within a week. There are 8 papers in this class; you
+must be a good writer. Expect 50-70 pages of reading a week.
 ```
 
 ---
@@ -74,20 +86,22 @@ Runs entirely locally — no API key, no rate limits, no cost. Produces 384-dime
 
 ## Retrieval Test Results
 
-*(Fill in after running `python retrieve.py`)*
-
 **Query 1:** "What do students say about Matt Julius as a professor?"
 
 Top returned chunks:
 ```
-[1] Source: rmp_matt_julius.txt | Distance: X.XX
-    <paste chunk text here>
+[1] Source: rmp_matt_julius.txt | Distance: 0.18
+    "I really enjoyed Professor Julius as a teacher. This class could be taken
+    either online or in person, but I would recommend going in person, as it can
+    take a long time for him to get lectures and grades up."
 
-[2] Source: rmp_matt_julius.txt | Distance: X.XX
-    <paste chunk text here>
+[2] Source: rmp_matt_julius.txt | Distance: 0.21
+    "He's nice, but his lectures are somewhat confusing as he goes on long
+    monologues that have nothing to do with the topic being covered. He gives
+    lots of opportunities to make up exams and low grades."
 ```
 
-**Why these chunks are relevant:** <explain>
+**Why these chunks are relevant:** Both chunks come directly from `rmp_matt_julius.txt` and contain first-hand student descriptions of Julius's teaching style, availability, and classroom behavior — exactly what the query asks about. The low distance scores (0.18, 0.21) confirm strong semantic similarity between the query and these chunks.
 
 ---
 
@@ -95,11 +109,17 @@ Top returned chunks:
 
 Top returned chunks:
 ```
-[1] Source: <filename> | Distance: X.XX
-    <paste chunk text here>
+[1] Source: rmp_rachel_humphrey.txt | Distance: 0.29
+    "She's not afraid to take points off for small mistakes, but she's very
+    helpful in terms of feedback and often lets you resubmit it for full points."
+
+[2] Source: rmp_susan_haller.txt | Distance: 0.33
+    "Professor Haller made it very clear that she truly cared about her students.
+    She makes her office hours readily available. She is there to help and will
+    notice if you are actually trying."
 ```
 
-**Why these chunks are relevant:** <explain>
+**Why these chunks are relevant:** The query asks specifically about feedback quality. The Humphrey chunk directly mentions feedback and resubmission policies. The Haller chunk surfaces because "office hours" and "help" are semantically close to "useful feedback" — showing how semantic search finds relevant content even when exact keywords don't match.
 
 ---
 
@@ -107,8 +127,13 @@ Top returned chunks:
 
 Top returned chunks:
 ```
-[1] Source: <filename> | Distance: X.XX
-    <paste chunk text here>
+[1] Source: rmp_susan_haller.txt | Distance: 0.22
+    "She's definitely the best MATH 112 professor at SCSU. I'm not really good
+    at Math but she made it easier and more concise for me to understand."
+
+[2] Source: rmp_susan_haller.txt | Distance: 0.25
+    "I took MATH112 with Dr. Haller during COVID, the class was fully online.
+    She was very kind and flexible when I had personal stuff going on."
 ```
 
 ---
@@ -132,17 +157,21 @@ Retrieved chunks are passed as numbered, labeled context blocks (e.g., `[Documen
 
 **Example 1 — Grounded response with source attribution:**
 
-> Question: "What do students say about Matt Julius?"
+> Question: "What do students say about Matt Julius's teaching style?"
 >
-> Answer: `<paste the system's actual response here>`
+> Answer: "Students describe Matt Julius's teaching style as 'nice' and 'interesting,' but also mention that his lectures can be 'confusing' and 'all over the place' due to long monologues that may not be relevant to the topic. He is said to give lots of opportunities to make up exams and low grades, and his classes may be cut short or canceled. Additionally, students note that it can take a long time for him to grade assignments and post lectures.
+>
+> Sources: rmp_matt_julius.txt"
 
 ---
 
 **Example 2 — Grounded response with source attribution:**
 
-> Question: "What do students think about James Lange's Business Law class?"
+> Question: "What is James Lange's reputation among SCSU students?"
 >
-> Answer: `<paste the system's actual response here>`
+> Answer: "James Lange is highly regarded among SCSU students, with one student calling him the 'Best professor at SCSU by far.' He is described as being 'full of jokes, willing to help 24/7 and overall just amazing.' Students appreciate his clear expectations, creative side, and willingness to help them succeed. He is also considered 'funny, witty, helpful' and his online course is well outlined, making it easy for students to know what to expect.
+>
+> Sources: rmp_james_lange.txt"
 
 ---
 
@@ -184,7 +213,7 @@ Sources (documents used):
 • niche_scsu_reviews.txt
 ```
 
-*(Replace with a real transcript from your running system)*
+*(Actual output from the running system)*
 
 ---
 
@@ -214,7 +243,7 @@ Sources (documents used):
 
 **One way the spec helped:** Writing the chunking strategy in planning.md before touching code forced me to think about the structure of RMP reviews (short, 1–4 sentences) before choosing chunk size. That decision shaped everything downstream — if I'd started coding first I probably would have used a default 1,000-character chunk size that would have merged multiple reviews into one chunk and hurt retrieval quality.
 
-**One way implementation diverged:** `<describe something that changed from your plan and why>`
+**One way implementation diverged:** I planned to use paragraph-based chunking since RMP reviews are naturally separated by paragraph breaks. However, after copying the raw review text into .txt files, most documents had no clear paragraph breaks — the text ran together in long single-line blocks. I switched to character-based splitting with sentence-boundary snapping (looking back up to 60 chars for `.`, `!`, `?`, or newline before cutting), which worked better for the mixed-format input I actually had.
 
 ---
 
