@@ -1,0 +1,80 @@
+======================================================
+  HOW TO COLLECT YOUR 10 DOCUMENTS (No coding)
+======================================================
+
+You need to visit each URL below, copy the review text,
+and paste it into the matching .txt file in this folder.
+
+-------------------------------------------------------
+FILE 1: rmp_matt_julius.txt
+URL: https://www.ratemyprofessors.com/professor/170211
+Professor: Matt Julius (Biology)
+What to copy: All the student review paragraphs (not the star ratings or buttons -- just the text of each review). Aim for at least 5 reviews.
+-------------------------------------------------------
+
+FILE 2: rmp_james_lange.txt
+URL: https://www.ratemyprofessors.com/professor/1273063
+Professor: James Lange (Business Law)
+What to copy: All student review paragraphs.
+-------------------------------------------------------
+
+FILE 3: rmp_susan_haller.txt
+URL: https://www.ratemyprofessors.com/professor/152110
+Professor: Susan Haller (Mathematics)
+What to copy: All student review paragraphs.
+-------------------------------------------------------
+
+FILE 4: rmp_john_harvey.txt
+URL: https://www.ratemyprofessors.com/professor/462763
+Professor: John Harvey (History)
+What to copy: All student review paragraphs.
+-------------------------------------------------------
+
+FILE 5: rmp_jason_lindsey.txt
+URL: https://www.ratemyprofessors.com/professor/464543
+Professor: Jason Lindsey
+What to copy: All student review paragraphs.
+-------------------------------------------------------
+
+FILE 6: rmp_serdar_sezen.txt
+URL: https://www.ratemyprofessors.com/professor/1252536
+Professor: Serdar Sezen (Mechanical Engineering)
+What to copy: All student review paragraphs.
+-------------------------------------------------------
+
+FILE 7: rmp_maninder_singh.txt
+URL: https://www.ratemyprofessors.com/professor/2539019
+Professor: Maninder Singh
+What to copy: All student review paragraphs.
+-------------------------------------------------------
+
+FILE 8: rmp_rachel_humphrey.txt
+URL: https://www.ratemyprofessors.com/professor/2276010
+Professor: Rachel Humphrey
+What to copy: All student review paragraphs.
+-------------------------------------------------------
+
+FILE 9: niche_scsu_reviews.txt
+URL: https://www.niche.com/colleges/st-cloud-state-university/reviews/
+What to copy: Scroll down and copy all the student review text blocks (the long paragraphs students wrote, not just the star ratings). Copy at least 10 reviews.
+-------------------------------------------------------
+
+FILE 10: unigo_scsu_reviews.txt
+URL: https://www.unigo.com/colleges/saint-cloud-state-university
+What to copy: Copy all student review text from this page.
+-------------------------------------------------------
+
+TIPS:
+- You only need the written text. Skip star ratings, dates, button labels.
+- Each review should be on its own line or separated by a blank line.
+- More text = better answers from your system. Copy everything you see.
+- If a page loads slowly, wait -- Rate My Professors uses JavaScript.
+- Label each section like this:
+
+  Professor: Matt Julius
+  Course: BIOL 101
+  Review: "He was amazing, always available during office hours..."
+
+  (But even plain copied text with no labels is fine to start!)
+
+======================================================
